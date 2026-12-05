@@ -1,2 +1,9 @@
-Readmission Prediction
-This project predicts hospital readmission risk among diabetic patients using machine learning techniques.
+# Readmission Prediction
+
+Purpose: Deploy a machine learning model for hospital readmission prediction using a CI/CD pipeline
+
+Learning Goals:
+
+- Implement automated testing
+- Implement Docker containerization
+- Implement CI/CD deployment
