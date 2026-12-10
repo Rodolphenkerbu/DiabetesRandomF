@@ -128,22 +128,6 @@ Diabetes['admission_type'] = Diabetes['admission_type_id'].map(admission_type_ma
 Diabetes['discharge_disposition'] = Diabetes['discharge_disposition_id'].map(discharge_disposition_map)
 Diabetes['admission_source'] = Diabetes['admission_source_id'].map(admission_source_map)
 
-
-Diabetes['admission_type'] = (
-    Diabetes['admission_type_id']
-    .map(admission_type_map)
-)
-
-Diabetes['discharge_disposition'] = (
-    Diabetes['discharge_disposition_id']
-    .map(discharge_disposition_map)
-)
-
-Diabetes['admission_source'] = (
-    Diabetes['admission_source_id']
-    .map(admission_source_map)
-)
-
 #============================================
 # Remove Redundant Variables
 #============================================
