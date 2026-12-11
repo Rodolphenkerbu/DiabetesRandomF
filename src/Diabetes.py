@@ -132,7 +132,7 @@ Diabetes['admission_source'] = Diabetes['admission_source_id'].map(admission_sou
 # Remove Redundant Variables
 #============================================
 
-Diabetes.drop(
+Diabetes = Diabetes.drop(
     [
         "encounter_id",
         "patient_nbr",
@@ -140,19 +140,16 @@ Diabetes.drop(
         "discharge_disposition_id",
         "admission_source_id"
     ],
-    axis=1,
-    inplace=True
+    axis=1
 )
 
-Diabetes.drop(
+Diabetes = Diabetes.drop(
     [
         "weight",
         "payer_code"
     ],
-    axis=1,
-    inplace=True
+    axis=1
 )
-
 #============================================
 # Age Conversion
 #============================================
@@ -192,20 +189,17 @@ num_cols = Diabetes.select_dtypes(
 
 for col in num_cols:
 
-    Diabetes[col].fillna(
-        Diabetes[col].median(),
-        inplace=True
+    Diabetes[col] = Diabetes[col].fillna(
+        Diabetes[col].median()
     )
-
 cat_cols = Diabetes.select_dtypes(
     exclude=[np.number]
 ).columns
 
 for col in cat_cols:
 
-    Diabetes[col].fillna(
-        "Missing",
-        inplace=True
+    Diabetes[col] = Diabetes[col].fillna(
+        "Missing"
     )
 
 #============================================
