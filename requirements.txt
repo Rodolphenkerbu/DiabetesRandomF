@@ -7,3 +7,5 @@ scikit-learn
 statsmodels
 imbalanced-learn
 pytest
+fastapi
+uvicorn
