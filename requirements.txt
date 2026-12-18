@@ -9,3 +9,4 @@ imbalanced-learn
 pytest
 fastapi
 uvicorn
+joblib

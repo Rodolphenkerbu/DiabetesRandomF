@@ -4,7 +4,8 @@
 
 import pandas as pd
 import numpy as np
-
+import json
+import joblib
 from sklearn.preprocessing import LabelEncoder
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import (
@@ -390,3 +391,36 @@ print(f"Precision : {precision:.4f}")
 print(f"Recall    : {recall:.4f}")
 print(f"F1 Score  : {f1:.4f}")
 print(f"ROC-AUC   : {roc_auc:.4f}")
+
+#============================================
+# Save Artifacts
+#============================================
+
+joblib.dump(
+    model,
+    "artifacts/model.pkl"
+)
+
+metrics = {
+    "accuracy": accuracy,
+    "precision": precision,
+    "recall": recall,
+    "f1_score": f1,
+    "roc_auc": roc_auc
+}
+
+with open(
+    "artifacts/metrics.json",
+    "w"
+) as f:
+    json.dump(
+        metrics,
+        f,
+        indent=4
+    )
+
+vif.to_json(
+    "artifacts/vif.json",
+    orient="records",
+    indent=4
+)

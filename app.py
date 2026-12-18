@@ -1,8 +1,18 @@
+#============================================
+# Imports
+#============================================
+
 from fastapi import FastAPI
-from src import Diabetes
+from pathlib import Path
+import json
 
 app = FastAPI()
 
+ARTIFACTS = Path(__file__).resolve().parent / "artifacts"
+
+#============================================
+# Home Endpoint
+#============================================
 
 @app.get("/")
 def home():
@@ -10,6 +20,9 @@ def home():
         "message": "Diabetes Readmission API is running"
     }
 
+#============================================
+# Health Endpoint
+#============================================
 
 @app.get("/health")
 def health():
@@ -17,16 +30,20 @@ def health():
         "status": "healthy"
     }
 
+#============================================
+# Model Metrics Endpoint
+#============================================
 
 @app.get("/metrics")
 def metrics():
-    return {
-        "accuracy": Diabetes.accuracy,
-        "precision": Diabetes.precision,
-        "recall": Diabetes.recall,
-        "f1_score": Diabetes.f1,
-        "roc_auc": Diabetes.roc_auc
-    }
+    with open(ARTIFACTS / "metrics.json") as f:
+        return json.load(f)
+
+#============================================
+# VIF Endpoint
+#============================================
+
 @app.get("/vif")
 def vif():
-    return Diabetes.vif.to_dict(orient="records")
+    with open(ARTIFACTS / "vif.json") as f:
+        return json.load(f)
