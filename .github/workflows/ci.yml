@@ -1,12 +1,16 @@
-name: Diabetes CI
+name: Diabetes CI/CD
 
 on:
   push:
     branches:
       - main
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -19,14 +23,31 @@ jobs:
           python-version: '3.14'
 
       - name: Install Dependencies
-        run: |
-          pip install -r requirements.txt
+        run: pip install -r requirements.txt
 
       - name: Run Tests
+        run: python -m pytest tests/test_Diabetes.py -v
+
+      - name: Retrieve Saved Model
         run: |
-          python -m pytest tests/test_Diabetes.py -v
+          docker pull ghcr.io/rodolphenkerbu/readmission-prediction:artifacts-v2
+          docker create --name saved-model ghcr.io/rodolphenkerbu/readmission-prediction:artifacts-v2
+          mkdir -p artifacts
+          docker cp saved-model:/app/artifacts/model.pkl artifacts/model.pkl
+          docker rm saved-model
 
       - name: Build Docker Image
+        run: docker build -t readmission-prediction .
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push Docker Image
         run: |
-          docker build -t readmission-prediction .
+          docker tag readmission-prediction ghcr.io/rodolphenkerbu/readmission-prediction:latest
+          docker push ghcr.io/rodolphenkerbu/readmission-prediction:latest
      
